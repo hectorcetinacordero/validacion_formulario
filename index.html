@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validación de formulario</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+</head>
+
+<body>
+  <br>
+  <h1>VALIDACION DE ELEMENTOS DE FORMULARIO</h1>
+  <br>
+
+  <form action="loquesea.php" method="get" class="ancho" name="formulariovalidacion" id="formulariovalidacion">
+    <h2>DATOS ALUMNO:</h2>
+    <input type="text" name="nombre" id="nombrecompleto" class="elementoformulario" placeholder="Escribe tu nombre">
+    <br><br>
+
+    <input type="email" name="email" id="email" class="elementoformulario" placeholder="Escribe tu email">
+    <br><br><br>
+
+    <h2>ACTIVIDADES EXTRAESCOLARES</h2>
+    <input type="checkbox" name="deporte" class="actividades" value="DEPORTE">
+    <span>Deporte (futbol, beisbol, basketball, volibol)</span><br>
+
+    <input type="checkbox" name="club" class="actividades" value="CLUB">
+    <span>Club de Programación</span><br>
+
+    <input type="checkbox" name="capitulo" class="actividades" value="CAPITULO">
+    <span>Capítulo de Sistemas</span><br><br>
+
+    <h2>DOMINIO DEL IDIOMA INGLES:</h2>
+    <input type="radio" name="idioma" class="idioma_ingles" value="AVANZADO">
+    <span>Avanzado</span><br>
+
+    <input type="radio" name="idioma" class="idioma_ingles" value="INTERMEDIO">
+    <span>Intermedio</span><br>
+
+    <input type="radio" name="idioma" class="idioma_ingles" value="BASICO">
+    <span>Básico</span><br><br>
+
+    <h2>UNIDADES:</h2>
+    <div class="container">
+      <div class="form-group">
+        <select name="opciones" id="unidades" class="elementoformulario">
+          <option value="">Seleccione una opción</option>
+          <option value="unidad1">Unidad 1</option>
+          <option value="unidad2">Unidad 2</option>
+          <option value="unidad3">Unidad 3</option>
+          <option value="proyecto_final">Proyecto Final</option>
+        </select>
+      </div>
+
+      <div>
+        <br><br>
+        <button type="button" id="btn_validar" class="btn_rojo">Validar Elementos</button>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    $(document).ready(function () {
+      $("#btn_validar").click(function () {
+
+        let nombre = $("#nombrecompleto").val().trim();
+        let email = $("#email").val().trim();
+        let unidades = $("#unidades").val();
+        let expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // INPUT nombre
+        if (nombre === '') {
+          alert("No escribiste tu nombre");
+          $("#nombrecompleto").focus();
+          return false;
+        }
+
+        // INPUT email vacío
+        if (email === '') {
+          alert("No escribiste tu email");
+          $("#email").focus();
+          return false;
+        }
+
+        // FORMATO email
+        if (!expresionCorreo.test(email)) {
+          alert("Escribe un email válido");
+          $("#email").focus();
+          return false;
+        }
+
+        // CHECKBOX
+        if (!$(".actividades").is(":checked")) {
+          alert("Debes seleccionar al menos una actividad extraescolar");
+          $(".actividades").first().focus();
+          return false;
+        }
+
+        // RADIO
+        if (!$(".idioma_ingles").is(":checked")) {
+          alert("Debes seleccionar tu dominio del idioma inglés");
+          $(".idioma_ingles").first().focus();
+          return false;
+        }
+
+        // SELECT
+        if (unidades === '') {
+          alert("Debes seleccionar una opción en unidades");
+          $("#unidades").focus();
+          return false;
+        }
+
+        // Enviar formulario
+        $("#formulariovalidacion")[0].submit();
+      });
+    });
+  </script>
+</body>
+
+</html>
